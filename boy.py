@@ -147,6 +147,9 @@ class Boy:
 
     def draw(self):
         self.state_machine.draw()
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        draw_rectangle(sx-20, sy-50, sx+20, sy+50)
 
     # fill here
     def get_bb(self):
