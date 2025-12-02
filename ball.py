@@ -2,7 +2,7 @@ from pico2d import *
 import game_world
 import game_framework
 import random
-
+import common
 class Ball:
     image = None
 
@@ -13,8 +13,10 @@ class Ball:
         self.y = y if y else random.randint(100, 924)
 
     def draw(self):
-        self.image.draw(self.x, self.y)
-        draw_rectangle(*self.get_bb())
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        self.image.draw(sx, sy)
+        draw_rectangle(sx-10, sy-10, sx+10, sy+10)
 
     def update(self):
         pass
